@@ -8,6 +8,7 @@
     ../modules/home-manager/ghostty.nix
     ../modules/home-manager/git.nix
     ../modules/home-manager/graphics.nix
+    ../modules/home-manager/hypridle.nix
     ../modules/home-manager/hyprland.nix
     ../modules/home-manager/mako.nix
     ../modules/home-manager/neovim.nix

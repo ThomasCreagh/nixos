@@ -188,6 +188,8 @@ bind("E", hl.dsp.exec_cmd(fileManager))
 bind("R", hl.dsp.exec_cmd(menu))
 bind("S", hl.dsp.exec_cmd("signal-desktop"))
 bind("U", hl.dsp.exec_cmd("hyprlock"))
+-- Suspending locks first (hypridle's before_sleep_cmd)
+bind("SHIFT + U", hl.dsp.exec_cmd("systemctl suspend"))
 bind("N", hl.dsp.exec_cmd("read-selection")) -- press again to stop
 
 -- Windows
