@@ -11,6 +11,7 @@
     brightnessctl
     swaylock
     swayidle
+    (callPackage ../../pkgs/tasks-org.nix { })
 
     # install fonts
     (stdenv.mkDerivation {
