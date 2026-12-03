@@ -172,6 +172,15 @@
                  ];
               }
               {
+                 name = "blogs";
+                 bookmarks = [
+                   {
+                     name = "mitchell hashimoto";
+                     url = "https://mitchellh.com/writing";
+                   }
+                 ];
+              }
+              {
                  name = "misc";
                  bookmarks = [
                    {
