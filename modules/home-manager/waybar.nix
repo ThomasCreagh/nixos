@@ -275,6 +275,22 @@
       };
       exec = "echo 󰀝";
     };
+    # Idle suspend timer: scroll to change, click to switch off/on
+    "custom/idle" = let
+      idleTime = "${config.home.profileDirectory}/bin/idle-time";
+    in {
+      return-type = "json";
+      exec = "${idleTime} waybar";
+      signal = 8; # idle-time refreshes this after each change
+      format = "{icon} {}";
+      format-icons = {
+        on = icon c.purple "󰒲";
+        off = icon c.dim "󰒳";
+      };
+      on-click = "${idleTime} toggle";
+      on-scroll-up = "${idleTime} up";
+      on-scroll-down = "${idleTime} down";
+    };
   };
 in {
   systemd.user.services.waybar = {
@@ -303,6 +319,7 @@ in {
           "custom/rfkill"
           "battery"
           "custom/headphones"
+          "custom/idle"
           "pulseaudio"
           "clock"
         ];
@@ -361,6 +378,7 @@ in {
         #bluetooth,
         #custom-headphones,
         #custom-rfkill,
+        #custom-idle,
         #battery,
         #pulseaudio,
         #custom-currentplayer,
