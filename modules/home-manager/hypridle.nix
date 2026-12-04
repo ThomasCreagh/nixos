@@ -6,6 +6,18 @@ let
   # or the Waybar button.
   defaultMinutes = 2;
 
+  # After the idle time, the screen dims to this brightness for graceSeconds
+  # before locking and suspending. Any input in between cancels it.
+  dimPercent = 10;
+  graceSeconds = 30;
+
+  # On the lock screen, suspend after this long without input
+  lockedSeconds = 30;
+
+  # hypridle's service doesn't have Home Manager packages on its PATH
+  brightnessctl = lib.getExe pkgs.brightnessctl;
+  pidof = "${pkgs.procps}/bin/pidof";
+
   # Lives in $XDG_RUNTIME_DIR, which is emptied at logout, so every login
   # starts from defaultMinutes again.
   idleTime = pkgs.writeShellApplication {
@@ -22,15 +34,28 @@ let
       write_conf() {
         cat > "$conf" <<EOF
       general {
-        lock_cmd = pidof hyprlock || hyprlock
+        lock_cmd = ${pidof} hyprlock || hyprlock
         before_sleep_cmd = loginctl lock-session
       }
       EOF
+        # All timeouts count from the last input, not from each other
         if [ "$minutes" -gt 0 ]; then
           cat >> "$conf" <<EOF
+      # Dim as a warning; -s saves the brightness and -r restores it
       listener {
         timeout = $((minutes * 60))
+        on-timeout = ${brightnessctl} -s set ${toString dimPercent}%
+        on-resume = ${brightnessctl} -r
+      }
+      # Still idle: suspend (before_sleep_cmd locks first)
+      listener {
+        timeout = $((minutes * 60 + ${toString graceSeconds}))
         on-timeout = systemctl suspend
+      }
+      # Left on the lock screen: suspend
+      listener {
+        timeout = ${toString lockedSeconds}
+        on-timeout = ${pidof} hyprlock && systemctl suspend
       }
       EOF
         fi
@@ -71,7 +96,7 @@ let
           if [ "$minutes" -eq 0 ]; then
             printf '{"text": "off", "tooltip": "Never suspends when idle", "alt": "off", "class": "off"}\n'
           else
-            printf '{"text": "%sm", "tooltip": "Locks and suspends after %s min idle", "alt": "on", "class": "on"}\n' "$minutes" "$minutes"
+            printf '{"text": "%sm", "tooltip": "Dims after %s min idle, then locks and suspends ${toString graceSeconds} s later", "alt": "on", "class": "on"}\n' "$minutes" "$minutes"
           fi
           ;;
         off)
