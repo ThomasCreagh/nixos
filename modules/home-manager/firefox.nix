@@ -41,6 +41,7 @@
           read-aloud
           return-youtube-dislikes
           tab-session-manager
+          tab-reloader
           tranquility-1
           #vimium
         ];
