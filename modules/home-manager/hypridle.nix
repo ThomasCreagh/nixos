@@ -6,6 +6,9 @@ let
   # or the Waybar button.
   defaultMinutes = 2;
 
+  # Clicking the Waybar button steps through these, then "off"
+  cyclePresets = [ 2 30 180 ];
+
   # After the idle time, the screen dims to this brightness for graceSeconds
   # before locking and suspending. Any input in between cancels it.
   dimPercent = 10;
@@ -61,6 +64,15 @@ let
         fi
       }
 
+      # 2 -> "2m", 180 -> "3h", 90 -> "1h30m"
+      fmt() {
+        local m=$1
+        if [ "$m" -lt 60 ]; then echo "''${m}m"
+        elif [ $((m % 60)) -eq 0 ]; then echo "$((m / 60))h"
+        else echo "$((m / 60))h$((m % 60))m"
+        fi
+      }
+
       # Save, regenerate hypridle's config, restart it and refresh Waybar
       apply() {
         echo "$minutes" > "$state"
@@ -71,7 +83,7 @@ let
 
       case "''${1:-}" in
         "")
-          if [ "$minutes" -eq 0 ]; then echo off; else echo "$minutes min"; fi
+          if [ "$minutes" -eq 0 ]; then echo off; else fmt "$minutes"; fi
           ;;
         init) # run by the hypridle service before it starts
           write_conf
@@ -82,6 +94,19 @@ let
           ;;
         down)
           if [ "$minutes" -gt 1 ]; then minutes=$((minutes - 1)); apply; fi
+          ;;
+        cycle) # next preset above the current time; after the last, off
+          next=0
+          if [ "$minutes" -eq 0 ]; then
+            next=${toString (builtins.head cyclePresets)}
+          else
+            for p in ${lib.concatMapStringsSep " " toString cyclePresets}; do
+              if [ "$p" -gt "$minutes" ]; then next=$p; break; fi
+            done
+          fi
+          if [ "$next" -eq 0 ]; then echo "$minutes" > "$last"; fi
+          minutes=$next
+          apply
           ;;
         toggle)
           if [ "$minutes" -eq 0 ]; then
@@ -96,7 +121,8 @@ let
           if [ "$minutes" -eq 0 ]; then
             printf '{"text": "off", "tooltip": "Never suspends when idle", "alt": "off", "class": "off"}\n'
           else
-            printf '{"text": "%sm", "tooltip": "Dims after %s min idle, then locks and suspends ${toString graceSeconds} s later", "alt": "on", "class": "on"}\n' "$minutes" "$minutes"
+            t=$(fmt "$minutes")
+            printf '{"text": "%s", "tooltip": "Dims after %s idle, then locks and suspends ${toString graceSeconds} s later", "alt": "on", "class": "on"}\n' "$t" "$t"
           fi
           ;;
         off)
@@ -105,7 +131,7 @@ let
           apply
           ;;
         *[!0-9]*)
-          echo "usage: idle-time [MINUTES | off | up | down | toggle]" >&2
+          echo "usage: idle-time [MINUTES | off | up | down | toggle | cycle]" >&2
           exit 1
           ;;
         *)

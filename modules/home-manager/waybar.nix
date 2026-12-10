@@ -275,7 +275,7 @@
       };
       exec = "echo 󰀝";
     };
-    # Idle suspend timer: scroll to change, click to switch off/on
+    # Idle suspend timer: click to cycle presets, scroll to fine-tune
     "custom/idle" = let
       idleTime = "${config.home.profileDirectory}/bin/idle-time";
     in {
@@ -287,7 +287,7 @@
         on = icon c.purple "󰒲";
         off = icon c.dim "󰒳";
       };
-      on-click = "${idleTime} toggle";
+      on-click = "${idleTime} cycle";
       on-scroll-up = "${idleTime} up";
       on-scroll-down = "${idleTime} down";
     };
