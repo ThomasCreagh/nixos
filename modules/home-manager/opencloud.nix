@@ -5,13 +5,16 @@
 # wizard; it keeps them (and the login token) in ~/.config/OpenCloud.
 let
   # Our Qt style is Breeze, which has no Qt Quick version, so the client's
-  # QML panels fail to load; give them Qt's built-in Fusion style instead
+  # QML panels fail to load; give them Qt's built-in Fusion style instead.
+  # QT_STYLE_OVERRIDE must go too: Qt Quick checks it before QT_QUICK_CONTROLS_STYLE
   opencloud = pkgs.symlinkJoin {
     name = "opencloud-desktop";
     paths = [ pkgs.opencloud-desktop ];
     nativeBuildInputs = [ pkgs.makeWrapper ];
     postBuild = ''
-      wrapProgram $out/bin/opencloud --set QT_QUICK_CONTROLS_STYLE Fusion
+      wrapProgram $out/bin/opencloud \
+        --unset QT_STYLE_OVERRIDE \
+        --set QT_QUICK_CONTROLS_STYLE Fusion
     '';
   };
 in
