@@ -39,6 +39,12 @@
     options = "--delete-older-than 15d";
   };
 
+  # Low-battery notifications (through mako) at 20% and again at 10%
+  services.batsignal = {
+    enable = true;
+    extraArgs = [ "-w" "20" "-c" "10" ];
+  };
+
   # Let Home Manager install and manage itself.
   programs.home-manager.enable = true;
 }

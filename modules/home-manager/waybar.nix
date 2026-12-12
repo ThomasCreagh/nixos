@@ -291,6 +291,22 @@
       on-scroll-up = "${idleTime} up";
       on-scroll-down = "${idleTime} down";
     };
+    # Theme mode: click to cycle adaptive -> light -> dark
+    "custom/theme" = let
+      themeMode = "${config.home.profileDirectory}/bin/theme-mode";
+    in {
+      return-type = "json";
+      exec = "${themeMode} waybar";
+      interval = 60; # catches adaptive's sunrise/sunset switch in the tooltip
+      signal = 9; # theme-mode refreshes this after each change
+      format = "{icon}";
+      format-icons = {
+        adaptive = icon c.purple "󰔎";
+        light = icon c.yellow "󰖨";
+        dark = icon c.blue "󰖔";
+      };
+      on-click = "${themeMode} cycle";
+    };
   };
 in {
   systemd.user.services.waybar = {
@@ -320,6 +336,7 @@ in {
           "battery"
           "custom/headphones"
           "custom/idle"
+          "custom/theme"
           "pulseaudio"
           "clock"
         ];
@@ -379,6 +396,7 @@ in {
         #custom-headphones,
         #custom-rfkill,
         #custom-idle,
+        #custom-theme,
         #battery,
         #pulseaudio,
         #custom-currentplayer,
