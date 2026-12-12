@@ -14,7 +14,11 @@
     enable = true;
     theme.name = "Adwaita";
     iconTheme.name = "Adwaita";
-    font.name = "Cantarell 14";
+    font = {
+      name = "JetBrainsMono Nerd Font";
+      size = 14;
+      package = pkgs.nerd-fonts.jetbrains-mono;
+    };
     gtk4.theme = null;
   };
   # Light mode from sunrise to sunset, dark otherwise. Sun times are
