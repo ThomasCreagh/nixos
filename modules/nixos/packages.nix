@@ -5,10 +5,20 @@
   # user packages
   users.users.tom.packages = with pkgs; [
     # music
-    reaper
+    # JACK apps get PipeWire's JACK library per app instead of the
+    # deprecated system-wide services.pipewire.jack.enable
+    (reaper.override { jackLibrary = pipewire.jack; })
     vital
     surge-xt
-    helm
+    (symlinkJoin {
+      name = "helm";
+      paths = [ helm ];
+      nativeBuildInputs = [ makeWrapper ];
+      postBuild = ''
+        wrapProgram $out/bin/helm --prefix LD_LIBRARY_PATH : ${pipewire.jack}/lib
+      '';
+    })
+    pipewire.jack # pw-jack, for running any other JACK app through PipeWire
     airwindows
     # programming
     python3
