@@ -8,9 +8,11 @@
     enable = true;
     historyControl = [ "ignoredups" "erasedups" ];
     initExtra = lib.mkMerge [
-      # ble.sh must load first and attach last (its docs' recommended setup)
+      # ble.sh loads first and attaches at the first prompt rather than at the
+      # end of this file: nix develop sources ~/.bashrc before setting the dev
+      # env (IN_NIX_SHELL etc.), and attaching early hid it from the prompt
       (lib.mkOrder 50 ''
-        source ${pkgs.blesh}/share/blesh/ble.sh --noattach
+        source ${pkgs.blesh}/share/blesh/ble.sh --attach=prompt
       '')
       ''
         set -o vi
@@ -42,18 +44,20 @@
           cd "$path" || return
         }
       ''
-      (lib.mkOrder 2000 ''
-        [[ ''${BLE_VERSION-} ]] && ble-attach
-      '')
     ];
   };
 
   programs.fzf.enable = true;
 
-  # Prompt: shows the folder, git branch and a ❄ inside nix develop. Its
-  # default colours are terminal palette colours, so it follows the theme too
+  # One-line prompt: folder, git branch, ❄ inside nix develop, then ❯.
+  # Colours are terminal palette colours, so it follows the theme too
   programs.starship = {
     enable = true;
-    settings.add_newline = false;
+    settings = {
+      add_newline = false;
+      format = "$directory$git_branch$nix_shell$character";
+      git_branch.format = "[$symbol$branch]($style) ";
+      nix_shell.format = "[$symbol]($style) ";
+    };
   };
 }
