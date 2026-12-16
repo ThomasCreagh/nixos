@@ -25,7 +25,7 @@
 
   users.users = {
     tom = {
-      shell = pkgs.fish;
+      shell = pkgs.bashInteractive; # fish config kept in case I switch back
       isNormalUser = true;
       description = "tom";
       extraGroups = [
