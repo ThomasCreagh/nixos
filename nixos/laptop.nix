@@ -2,7 +2,7 @@
 
 let
   mesaPkgs = import inputs.nixpkgs-mesa {
-    system = pkgs.system;
+    system = pkgs.stdenv.hostPlatform.system;
   };
 in
 {
