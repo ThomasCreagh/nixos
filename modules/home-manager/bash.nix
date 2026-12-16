@@ -23,6 +23,9 @@
         ble-face -s syntax_error fg=red
         # History suggestions: dim grey text, like fish
         ble-face -s auto_complete fg=8
+        # Text typed while filtering the completion menu: yellow text
+        # instead of black on a light yellow block
+        ble-face -s menu_filter_input fg=yellow
 
         # Show the vi mode with the cursor shape (block = normal, bar =
         # insert) instead of ble.sh's mode line under the prompt. Runs once
