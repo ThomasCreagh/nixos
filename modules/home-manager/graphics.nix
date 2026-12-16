@@ -65,7 +65,15 @@ in
   gtk = {
     enable = true;
     theme.name = "Adwaita";
-    iconTheme.name = "Adwaita";
+    # Papirus with Catppuccin-coloured folders. Dark here; the darkman
+    # scripts below swap to Papirus-Light in light mode
+    iconTheme = {
+      name = "Papirus-Dark";
+      package = pkgs.catppuccin-papirus-folders.override {
+        flavor = "mocha";
+        accent = "blue";
+      };
+    };
     font = {
       name = "JetBrainsMono Nerd Font";
       size = 14;
@@ -82,9 +90,11 @@ in
     settings.usegeoclue = false;
     lightModeScripts.color-scheme = ''
       ${pkgs.dconf}/bin/dconf write /org/gnome/desktop/interface/color-scheme "'default'"
+      ${pkgs.dconf}/bin/dconf write /org/gnome/desktop/interface/icon-theme "'Papirus-Light'"
     '';
     darkModeScripts.color-scheme = ''
       ${pkgs.dconf}/bin/dconf write /org/gnome/desktop/interface/color-scheme "'prefer-dark'"
+      ${pkgs.dconf}/bin/dconf write /org/gnome/desktop/interface/icon-theme "'Papirus-Dark'"
     '';
   };
   systemd.user.services.darkman.Service = {

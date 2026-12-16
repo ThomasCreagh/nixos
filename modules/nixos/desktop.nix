@@ -13,4 +13,7 @@
       "org.freedesktop.portal.FileChooser" = [ "gtk" ];
     };
   };
+
+  # Thumbnails for images, videos and PDFs in Thunar and file pickers
+  services.tumbler.enable = true;
 }

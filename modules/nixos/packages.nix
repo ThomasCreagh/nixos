@@ -69,6 +69,7 @@
     ungoogled-chromium
     tor-browser
     inkscape
+    qalculate-qt
     # AI
     claude-code
     bubblewrap

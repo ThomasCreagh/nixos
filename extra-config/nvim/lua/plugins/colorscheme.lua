@@ -1,22 +1,20 @@
 return {
-    'folke/tokyonight.nvim',
+    'catppuccin/nvim',
+    name = 'catppuccin',
     priority = 1000, -- load before all other start plugins
     config = function()
         ---@diagnostic disable-next-line: missing-fields
-        require('tokyonight').setup {
-            style = 'night',
-            light_style = 'day',
+        require('catppuccin').setup {
+            background = { light = 'latte', dark = 'mocha' },
             styles = {
-                comments = { italic = false },
+                comments = {}, -- no italics
             },
         }
 
-        -- Nvim sets 'background' from the terminal's colours at startup, so
-        -- start with the matching variant. Changing 'background' later
-        -- reloads tokyonight, which swaps between night and day (it would
-        -- otherwise fall back to moon for dark).
-        require('tokyonight').styles = { light = 'day', dark = 'night' }
-        vim.cmd.colorscheme(vim.o.background == 'light' and 'tokyonight-day' or 'tokyonight-night')
+        -- Nvim sets 'background' from the terminal's colours at startup, and
+        -- reloads the colorscheme whenever 'background' changes; catppuccin
+        -- then picks latte or mocha to match.
+        vim.cmd.colorscheme 'catppuccin'
 
         -- Ghostty follows the system theme. Re-ask it for its background
         -- colour (OSC 11) so Nvim's built-in handler updates 'background'
