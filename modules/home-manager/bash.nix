@@ -57,7 +57,11 @@
       add_newline = false;
       format = "$directory$git_branch$nix_shell$character";
       git_branch.format = "[$symbol$branch]($style) ";
-      nix_shell.format = "[$symbol]($style) ";
+      nix_shell = {
+        format = "[$symbol]($style) ";
+        # Nerd Font Nix logo; the default "❄️  " has two spaces of padding built in
+        symbol = "";
+      };
     };
   };
 }
