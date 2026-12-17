@@ -201,13 +201,12 @@ bind("I", hl.dsp.layout("togglesplit"))
 bind("F", hl.dsp.window.fullscreen({ mode = "maximized" }))
 bind("SHIFT + F", hl.dsp.window.fullscreen({ mode = "fullscreen" }))
 
--- SUPER+` takes a region screenshot, saves to Pictures, copies to clipboard
-bind(
-	"grave",
-	hl.dsp.exec_cmd(
-		"grimblast save area - | tee ~/Pictures/screenshots/screenshot-$(date +%Y%m%d-%H%M%S).png | wl-copy"
-	)
+-- SUPER+` or Print takes a region screenshot, saves to Pictures, copies to clipboard
+local screenshot = hl.dsp.exec_cmd(
+	"grimblast save area - | tee ~/Pictures/screenshots/screenshot-$(date +%Y%m%d-%H%M%S).png | wl-copy"
 )
+bind("grave", screenshot)
+hl.bind("Print", screenshot)
 
 -- Move focus
 bind("H", hl.dsp.focus({ direction = "left" }))
