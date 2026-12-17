@@ -75,7 +75,8 @@ in
       };
     };
     font = {
-      name = "JetBrainsMono Nerd Font";
+      # NL = no ligatures: Claude (Chromium) draws "..." and "->" ligatures badly
+      name = "JetBrainsMonoNL Nerd Font";
       size = 14;
       package = pkgs.nerd-fonts.jetbrains-mono;
     };

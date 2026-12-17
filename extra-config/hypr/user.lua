@@ -158,12 +158,14 @@ hl.on("hyprland.start", function()
 	hl.exec_cmd("wbg ~/.dotfiles/wallpapers/3.jpg")
 	hl.exec_cmd("ai")
 	hl.exec_cmd("mako")
+	hl.exec_cmd("fcitx5 -d --replace") -- input method, for Compose in Claude
 	-- These rules only apply to the window spawned here, so later windows
 	-- open on whatever workspace is active.
 	hl.exec_cmd(terminal, { workspace = "1 silent" })
 	hl.exec_cmd(webBrowser, { workspace = "2 silent" })
 	hl.exec_cmd("thunderbird", { workspace = "3 silent" })
-	hl.exec_cmd("claude-desktop", { workspace = "4 silent" })
+	-- Same flags as the desktop entry in hyprland.nix (Compose via fcitx5)
+	hl.exec_cmd("claude-desktop --enable-wayland-ime --wayland-text-input-version=3", { workspace = "4 silent" })
 	hl.exec_cmd("signal-desktop", { workspace = "5 silent" })
 	hl.exec_cmd("obsidian", { workspace = "6 silent" })
 end)
