@@ -16,4 +16,9 @@
 
   # Thumbnails for images, videos and PDFs in Thunar and file pickers
   services.tumbler.enable = true;
+
+  # GTK apps handle the Compose key themselves (reading ~/.XCompose). Without
+  # this, GTK 4 sees Hyprland's text-input protocol and switches to its
+  # "wayland" input method, which expects a separate IME and skips Compose
+  environment.sessionVariables.GTK_IM_MODULE = "simple";
 }
