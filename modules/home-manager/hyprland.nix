@@ -46,6 +46,23 @@
       Exec=${claude} "claude://code/new?source=desktop_action"
     '';
 
+  # Print Screen as a Greek dead key: press it, then a letter (a -> α, l -> λ).
+  # xkbcommon reads ~/.config/xkb, so this adds a "greekdead:prsc" option,
+  # turned on in user.lua's kb_options. An unknown option is just ignored,
+  # so a missing file can't break the keyboard.
+  xdg.configFile."xkb/symbols/greekdead".text = ''
+    partial modifier_keys
+    xkb_symbols "prsc" {
+      key <PRSC> { type = "ONE_LEVEL", symbols[Group1] = [ dead_greek ] };
+    };
+  '';
+  xdg.configFile."xkb/rules/evdev".text = ''
+    ! include %S/evdev
+
+    ! option = symbols
+      greekdead:prsc = +greekdead(prsc)
+  '';
+
   # Extra Compose (Right Alt) sequences for logic and set symbols, on top of
   # the default table. Checked against it so none clash or shadow a default.
   # Apps read this when they start.
@@ -67,5 +84,15 @@
     <Multi_key> <i> <n>              : "∈"  # in
     <Multi_key> <u> <n>              : "∪"  # union
     <Multi_key> <n> <n>              : "∩"  # intersection
+    <Multi_key> <bar> <greater>      : "↦"  # maps to (looks like |>)
+    <Multi_key> <s> <t>              : "⊣"  # reversed turnstile (ts backwards)
+    <Multi_key> <M> <O>              : "⟚"  # models both ways
+    <Multi_key> <T> <S>              : "⟛"  # proves both ways
+    <Multi_key> <f> <o>              : "⊩"  # forces
+    <Multi_key> <p> <r>              : "′"  # prime
+    <Multi_key> <equal> <equal>      : "≡"  # equivalent (default = _ also works)
+    # Whole subscript words, for ⊢par / ⊢tot (single "_ a" etc. are macrons)
+    <Multi_key> <underscore> <p> <a> <r> : "ₚₐᵣ"
+    <Multi_key> <underscore> <t> <o> <t> : "ₜₒₜ"
   '';
 }

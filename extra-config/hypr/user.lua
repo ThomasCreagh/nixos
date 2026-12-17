@@ -117,8 +117,10 @@ hl.config({
 	},
 	input = {
 		kb_layout = "us",
-		-- Right Alt is a Compose key: tap it, then e.g. - - . for an en dash
-		kb_options = "compose:ralt",
+		-- Right Alt is a Compose key: tap it, then e.g. - - . for an en dash.
+		-- Print Screen is a Greek dead key: tap it, then a letter (a -> α);
+		-- the greekdead option is defined in hyprland.nix
+		kb_options = "compose:ralt,greekdead:prsc",
 		touchpad = {
 			natural_scroll = true,
 		},
@@ -203,12 +205,14 @@ bind("I", hl.dsp.layout("togglesplit"))
 bind("F", hl.dsp.window.fullscreen({ mode = "maximized" }))
 bind("SHIFT + F", hl.dsp.window.fullscreen({ mode = "fullscreen" }))
 
--- SUPER+` or Print takes a region screenshot, saves to Pictures, copies to clipboard
-local screenshot = hl.dsp.exec_cmd(
-	"grimblast save area - | tee ~/Pictures/screenshots/screenshot-$(date +%Y%m%d-%H%M%S).png | wl-copy"
+-- SUPER+` takes a region screenshot, saves to Pictures, copies to clipboard
+-- (Print Screen is the Greek dead key instead, see kb_options)
+bind(
+	"grave",
+	hl.dsp.exec_cmd(
+		"grimblast save area - | tee ~/Pictures/screenshots/screenshot-$(date +%Y%m%d-%H%M%S).png | wl-copy"
+	)
 )
-bind("grave", screenshot)
-hl.bind("Print", screenshot)
 
 -- Move focus
 bind("H", hl.dsp.focus({ direction = "left" }))

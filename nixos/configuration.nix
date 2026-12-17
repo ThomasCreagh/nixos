@@ -47,12 +47,22 @@
     displayManager.ly = {
       enable = true;
       settings = {
-        animation = "matrix";
+        animation = "matrix"; # fallback; a random one is picked at each start
         animation_frame_delay = 30;
         animation_timeout_sec = 0;
       };
     };
   };
+
+  # Random ly animation: copy the config instead of linking it so it can be
+  # edited, then swap the animation line before ly starts. "|| true" means a
+  # failed swap just leaves the fallback above, never a broken login screen.
+  environment.etc."ly/config.ini".mode = "0644";
+  systemd.services.display-manager.preStart = ''
+    animations=(doom matrix colormix gameoflife)
+    pick=''${animations[RANDOM % ''${#animations[@]}]}
+    ${pkgs.gnused}/bin/sed -i "s/^animation *=.*/animation=$pick/" /etc/ly/config.ini || true
+  '';
 
   programs = {
     hyprland = {

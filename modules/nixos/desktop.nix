@@ -17,15 +17,12 @@
   # Thumbnails for images, videos and PDFs in Thunar and file pickers
   services.tumbler.enable = true;
 
-  # GTK apps handle the Compose key themselves (reading ~/.XCompose). Without
-  # this, GTK 4 sees Hyprland's text-input protocol and switches to its
-  # "wayland" input method, which expects a separate IME and skips Compose
-  environment.sessionVariables.GTK_IM_MODULE = "simple";
-
-  # Input method for apps that don't do Compose themselves. Chromium/Electron
-  # apps (Claude) only know the built-in Compose table; started with
-  # --enable-wayland-ime they hand keys to fcitx5, which reads ~/.XCompose.
-  # waylandFrontend keeps it from overriding GTK_IM_MODULE above.
+  # Input method, so the Compose key (and ~/.XCompose) works everywhere.
+  # GTK 4 apps see Hyprland's text-input protocol and hand keys to it, and
+  # Chromium/Electron apps (Claude) do the same when started with
+  # --enable-wayland-ime; otherwise they only know the built-in Compose table.
+  # waylandFrontend: talk over Wayland and leave GTK_IM_MODULE/QT_IM_MODULE
+  # unset, as fcitx5 recommends on Wayland
   i18n.inputMethod = {
     enable = true;
     type = "fcitx5";
