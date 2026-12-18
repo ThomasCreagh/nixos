@@ -125,6 +125,11 @@ hl.config({
 			natural_scroll = true,
 		},
 	},
+	-- Keep a split's direction once set, so Super+I (togglesplit) sticks;
+	-- otherwise dwindle re-picks it from the window's shape straight away
+	dwindle = {
+		preserve_split = true,
+	},
 	misc = {
 		force_default_wallpaper = 0,
 		disable_hyprland_logo = true,
