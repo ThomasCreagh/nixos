@@ -28,9 +28,10 @@
         ble-face -s menu_filter_input fg=yellow
         # Directories: blue without ble.sh's default underline
         ble-face -s filename_directory fg=blue
-        # Completion menu: one item per line. The default packs columns, but
-        # long names (course folders) spill over and leave them jagged
-        bleopt complete_menu_style=linewise
+        # Completion menu: items packed tightly. The default lines them up in
+        # columns, but long names (course folders) spill over and leave them
+        # jagged. Ctrl+X ←/→ inside the menu tries the other styles
+        bleopt complete_menu_style=dense-nowrap
 
         # fzf through ble.sh's own bindings. fzf's stock bash ones type the
         # command in with readline macros, which ble.sh doesn't run, so
