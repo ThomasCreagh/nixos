@@ -1,4 +1,4 @@
-{ pkgs, lib, ... }:
+{ config, pkgs, lib, ... }:
 
 # Interactive bash made to feel like fish: ble.sh adds history suggestions
 # and syntax colours, fzf adds fuzzy Ctrl+R / Ctrl+T. nix develop sources
@@ -26,6 +26,18 @@
         # Text typed while filtering the completion menu: yellow text
         # instead of black on a light yellow block
         ble-face -s menu_filter_input fg=yellow
+        # Directories: blue without ble.sh's default underline
+        ble-face -s filename_directory fg=blue
+        # Completion menu: one item per line. The default packs columns, but
+        # long names (course folders) spill over and leave them jagged
+        bleopt complete_menu_style=linewise
+
+        # fzf through ble.sh's own bindings. fzf's stock bash ones type the
+        # command in with readline macros, which ble.sh doesn't run, so
+        # Alt+C left "builtin cd -- ..." on the line and Enter stopped working
+        _ble_contrib_fzf_base=${config.programs.fzf.package}/share/fzf
+        ble-import -d integration/fzf-completion
+        ble-import -d integration/fzf-key-bindings
 
         # Show the vi mode with the cursor shape (block = normal, bar =
         # insert) instead of ble.sh's mode line under the prompt. Runs once
@@ -50,7 +62,10 @@
     ];
   };
 
-  programs.fzf.enable = true;
+  programs.fzf = {
+    enable = true;
+    enableBashIntegration = false; # loaded through ble.sh above instead
+  };
 
   # One-line prompt: folder, git branch, ❄ inside nix develop, then ❯.
   # Colours are terminal palette colours, so it follows the theme too
