@@ -27,5 +27,18 @@
     enable = true;
     type = "fcitx5";
     fcitx5.waylandFrontend = true;
+    # One group with the same layout as Hyprland (us). fcitx5 had made a
+    # second "gb" group itself, and differing layouts set off its "Wayland
+    # Diagnose" tip at every login. Written to /etc/xdg/fcitx5/profile, which
+    # ~/.config/fcitx5/profile overrides if it exists
+    fcitx5.settings.inputMethod = {
+      "Groups/0" = {
+        Name = "Default";
+        "Default Layout" = "us";
+        DefaultIM = "keyboard-us";
+      };
+      "Groups/0/Items/0".Name = "keyboard-us";
+      GroupOrder."0" = "Default";
+    };
   };
 }
