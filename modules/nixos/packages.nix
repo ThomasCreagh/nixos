@@ -80,6 +80,7 @@
     tor-browser
     inkscape
     qalculate-qt
+    prismlauncher # Minecraft
     # AI
     claude-code
     bubblewrap
