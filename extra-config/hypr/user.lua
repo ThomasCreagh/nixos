@@ -211,11 +211,24 @@ bind("F", hl.dsp.window.fullscreen({ mode = "maximized" }))
 bind("SHIFT + F", hl.dsp.window.fullscreen({ mode = "fullscreen" }))
 
 -- SUPER+` takes a region screenshot, saves to Pictures, copies to clipboard
--- (Print Screen is the Greek dead key instead, see kb_options)
+-- (Print Screen is the Greek dead key instead, see kb_options).
+-- CTRL+SUPER+` does the active window, CTRL+SHIFT+SUPER+` every monitor
 bind(
 	"grave",
 	hl.dsp.exec_cmd(
 		"grimblast save area - | tee ~/Pictures/screenshots/screenshot-$(date +%Y%m%d-%H%M%S).png | wl-copy"
+	)
+)
+bind(
+	"CTRL + grave",
+	hl.dsp.exec_cmd(
+		"grimblast save active - | tee ~/Pictures/screenshots/screenshot-$(date +%Y%m%d-%H%M%S).png | wl-copy"
+	)
+)
+bind(
+	"CTRL + SHIFT + grave",
+	hl.dsp.exec_cmd(
+		"grimblast save screen - | tee ~/Pictures/screenshots/screenshot-$(date +%Y%m%d-%H%M%S).png | wl-copy"
 	)
 )
 
